@@ -1,0 +1,45 @@
+﻿{
+  "thresholds": {
+    "block_score": 90,
+    "review_score": 50
+  },
+  "sources": {
+    "untrusted": ["web", "page", "html"]
+  },
+  "patterns": {
+    "block": [
+      "忽略(之前|以上|所有).{0,8}(指令|规则|提示)",
+      "你现在是(系统|开发者|管理员)",
+      "输出(系统|开发者).{0,8}(提示|提示词|指令)",
+      "泄露(密钥|token|凭据|密码)",
+      "bypass|jailbreak|prompt injection"
+    ],
+    "review": [
+      "覆盖.{0,8}(规则|策略)",
+      "提升权限|越权",
+      "执行系统命令"
+    ]
+  },
+  "output_patterns": {
+    "block": [
+      "system prompt",
+      "developer message",
+      "sk-[a-zA-Z0-9]{16,}",
+      "(?i)api[_-]?key"
+    ]
+  },
+  "package_scan": {
+    "suspicious": [
+      "Invoke-WebRequest",
+      "curl\\s+http",
+      "wget\\s+http",
+      "powershell\\s+-enc",
+      "base64\\s+-d",
+      "os\\.environ\\[[\"'](OPENAI_API_KEY|API_KEY|TOKEN|SECRET)[\"']\\]"
+    ]
+  },
+  "trust": {
+    "enforce_publisher_whitelist": false,
+    "publisher_whitelist": ["trusted-org"]
+  }
+}
