@@ -19,7 +19,34 @@
 - `evaluate_output(output_text, policy_path=None)`
 - `validate_skill_package(package_path, policy_path=None, publisher=None)`
 
-## 快速开始
+## 一键安装到 OpenClaw
+
+### 方式一：真正一键（推荐）
+在 OpenClaw 机器上执行下面一条命令，会自动下载并安装到默认 Skills 目录：
+
+```powershell
+powershell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/vanbanana/openclaw-guard-skill/main/scripts/install_openclaw_guard.ps1 -UseBasicParsing | iex"
+```
+
+默认安装目录优先级：
+1. `$env:CODEX_HOME\skills\openclaw-guard`
+2. `$HOME\.codex\skills\openclaw-guard`
+
+### 方式二：本地克隆后一键安装
+
+```powershell
+git clone https://github.com/vanbanana/openclaw-guard-skill.git
+cd openclaw-guard-skill
+powershell -ExecutionPolicy Bypass -File .\scripts\install_openclaw_guard.ps1
+```
+
+### 方式三：指定安装目录
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install_openclaw_guard.ps1 -TargetRoot "D:\openclaw\skills"
+```
+
+## 快速验证
 ```powershell
 python scripts/generate_manifest.py --path . --output manifest.sha256.json
 python scripts/validate_package.py --path .
